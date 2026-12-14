@@ -103,6 +103,9 @@ sub(COMMON_RS,
     f'    "{NAME}".to_owned()\n}}', count=1)
 sub(COMMON_RS, 'pub fn is_custom_client() -> bool {\n    get_app_name() != "RustDesk"\n}',
     'pub fn is_custom_client() -> bool {\n    true\n}', count=1)
+# Login/address book: default ke server kantor (port 21114), bukan akun resmi RustDesk.
+sub(COMMON_RS, '    "https://admin.rustdesk.com".to_owned()\n}',
+    f'    "http://{SERVER}:21114".to_owned()\n}}', count=1)
 
 sub("src/lang.rs", "let app_name = crate::get_app_name();",
     "let app_name = crate::common::get_display_app_name();", count=1)
