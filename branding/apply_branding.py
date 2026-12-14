@@ -131,6 +131,13 @@ sub(RC, r'VALUE "LegalCopyright", "Copyright © \d+ Purslane Tech Pte\. Ltd\. Al
     done=f'VALUE "LegalCopyright", "{COMPANY}.')
 sub(RC, 'VALUE "ProductName", "RustDesk" "\\0"', f'VALUE "ProductName", "{NAME}" "\\0"')
 sub("flutter/windows/runner/main.cpp", 'std::wstring app_name = L"RustDesk";', f'std::wstring app_name = L"{NAME}";')
+# Properti file untuk librustdesk.dll dan installer .exe (portable packer).
+for rel in ["Cargo.toml", "libs/portable/Cargo.toml"]:
+    sub(rel, r'LegalCopyright = "Copyright © \d+ Purslane Tech Pte\. Ltd\. All rights reserved\."',
+        f'LegalCopyright = "{COMPANY}. Based on RustDesk (AGPL-3.0)."\nCompanyName = "{COMPANY}"',
+        regex=True, count=1, done=f'CompanyName = "{COMPANY}"')
+    sub(rel, 'ProductName = "RustDesk"', f'ProductName = "{NAME}"', count=1)
+    sub(rel, 'FileDescription = "RustDesk Remote Desktop"', f'FileDescription = "{NAME} Remote Desktop"', count=1)
 
 # ---------------------------------------------------------------- Android
 sub("flutter/android/app/build.gradle", 'applicationId "com.carriez.flutter_hbb"', f'applicationId "{ANDROID_ID}"', count=1)
