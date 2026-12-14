@@ -1244,7 +1244,7 @@ pub fn is_rustdesk() -> bool {
 /// Nama yang ditampilkan ke pengguna (sama di semua platform, termasuk Linux).
 #[inline]
 pub fn get_display_app_name() -> String {
-    "OfficeDesk".to_owned()
+    "CartelControl".to_owned()
 }
 
 #[inline]

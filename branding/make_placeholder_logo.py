@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 BRAND_DIR = Path(__file__).resolve().parent
 name = json.loads((BRAND_DIR / "branding.json").read_text(encoding="utf-8"))["app_name"]
 
-# Inisial: huruf besar di dalam nama (OfficeDesk -> OD), atau 2 huruf pertama.
+# Inisial: huruf besar di dalam nama (CartelControl -> CC), atau 2 huruf pertama.
 caps = "".join(c for c in name if c.isupper())[:2]
 initials = caps if len(caps) == 2 else name[:2].upper()
 

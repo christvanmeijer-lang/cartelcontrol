@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = OfficeDesk
+PRODUCT_NAME = CartelControl
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.officedesk.client
+PRODUCT_BUNDLE_IDENTIFIER = com.cartelcontrol.client
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = OfficeDesk. Based on RustDesk (AGPL-3.0).
+PRODUCT_COPYRIGHT = CartelControl. Based on RustDesk (AGPL-3.0).

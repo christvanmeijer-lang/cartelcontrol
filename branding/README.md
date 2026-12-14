@@ -1,4 +1,4 @@
-# Branding OfficeDesk
+# Branding CartelControl
 
 Repo ini adalah RustDesk (AGPL-3.0) yang sudah diberi branding kantor dan diarahkan ke server internal.
 
@@ -27,22 +27,22 @@ git tag v1.5.5-2
 git push origin v1.5.5-2
 ```
 
-Cara lain: buka tab **Actions**, pilih **OfficeDesk Release Build**, klik **Run workflow**, lalu isi nama tag.
-Build memakan waktu sekitar 1–2 jam. Hasilnya muncul di halaman **Releases** dengan nama file `officedesk-*`.
+Cara lain: buka tab **Actions**, pilih **CartelControl Release Build**, klik **Run workflow**, lalu isi nama tag.
+Build memakan waktu sekitar 1–2 jam. Hasilnya muncul di halaman **Releases** dengan nama file `cartelcontrol-*`.
 
 | Platform | File |
 |---|---|
-| Windows | `officedesk-<versi>-x86_64.exe` (installer/portable) dan `.msi` (untuk deploy massal) |
-| Android | `officedesk-<versi>-universal-signed.apk` atau versi per arsitektur |
-| macOS | `officedesk-<versi>-aarch64.dmg` (Apple Silicon) dan `-x86_64.dmg` (Intel) |
-| Linux | `officedesk-<versi>-x86_64.deb`, `.rpm`, `.AppImage` |
+| Windows | `cartelcontrol-<versi>-x86_64.exe` (installer/portable) dan `.msi` (untuk deploy massal) |
+| Android | `cartelcontrol-<versi>-universal-signed.apk` atau versi per arsitektur |
+| macOS | `cartelcontrol-<versi>-aarch64.dmg` (Apple Silicon) dan `-x86_64.dmg` (Intel) |
+| Linux | `cartelcontrol-<versi>-x86_64.deb`, `.rpm`, `.AppImage` |
 
 ## Secret GitHub yang dibutuhkan
 
 | Secret | Isi |
 |---|---|
-| `ANDROID_SIGNING_KEY` | Isi file keystore (`officedesk-android.jks`) dalam bentuk base64 |
-| `ANDROID_ALIAS` | `officedesk` |
+| `ANDROID_SIGNING_KEY` | Isi file keystore (`cartelcontrol-android.jks`) dalam bentuk base64 |
+| `ANDROID_ALIAS` | `cartelcontrol` |
 | `ANDROID_KEY_STORE_PASSWORD` / `ANDROID_KEY_PASSWORD` | Password keystore |
 
 Keystore beserta password-nya disimpan **di luar repo**, di folder `secrets/` pada PC admin. Folder itu wajib di-backup: tanpa keystore yang sama, update APK tidak bisa dipasang di atas versi lama.
@@ -69,5 +69,5 @@ Kalau `apply_branding.py` berhenti dengan pesan "pola tidak ditemukan", berarti 
 ## Catatan platform
 
 - **Linux:** nama internal paket, binary, dan service tetap `rustdesk`, karena kode Linux bergantung pada nama itu. Nama di menu, ikon, dan teks di aplikasi sudah memakai nama kantor.
-- **macOS:** build belum di-sign dengan sertifikat Apple. Saat pertama kali dibuka, klik kanan aplikasi → **Open**, atau jalankan `xattr -cr /Applications/OfficeDesk.app`.
+- **macOS:** build belum di-sign dengan sertifikat Apple. Saat pertama kali dibuka, klik kanan aplikasi → **Open**, atau jalankan `xattr -cr /Applications/CartelControl.app`.
 - **Windows:** build belum di-sign dengan sertifikat code signing, jadi SmartScreen akan menampilkan peringatan. Klik **More info → Run anyway**.

@@ -7,8 +7,8 @@ cd flutter; flutter pub get; cd -
 ./build.py --flutter
 rm rustdesk-$VERSION.dmg
 # security find-identity -v
-codesign --force --options runtime -s $MACOS_CODESIGN_IDENTITY --deep --strict ./flutter/build/macos/Build/Products/Release/OfficeDesk.app -vvv
-create-dmg --icon "OfficeDesk.app" 200 190 --hide-extension "OfficeDesk.app" --window-size 800 400 --app-drop-link 600 185 rustdesk-$VERSION.dmg ./flutter/build/macos/Build/Products/Release/OfficeDesk.app
+codesign --force --options runtime -s $MACOS_CODESIGN_IDENTITY --deep --strict ./flutter/build/macos/Build/Products/Release/CartelControl.app -vvv
+create-dmg --icon "CartelControl.app" 200 190 --hide-extension "CartelControl.app" --window-size 800 400 --app-drop-link 600 185 rustdesk-$VERSION.dmg ./flutter/build/macos/Build/Products/Release/CartelControl.app
 codesign --force --options runtime -s $MACOS_CODESIGN_IDENTITY --deep --strict rustdesk-$VERSION.dmg -vvv
 # notarize the rustdesk-${{ env.VERSION }}.dmg
 rcodesign notary-submit --api-key-path ~/.p12/api-key.json  --staple rustdesk-$VERSION.dmg

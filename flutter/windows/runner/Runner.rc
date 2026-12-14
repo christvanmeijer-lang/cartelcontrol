@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "OfficeDesk" "\0"
-            VALUE "FileDescription", "OfficeDesk Remote Desktop" "\0"
+            VALUE "CompanyName", "CartelControl" "\0"
+            VALUE "FileDescription", "CartelControl Remote Desktop" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "rustdesk" "\0"
-            VALUE "LegalCopyright", "OfficeDesk. Based on RustDesk (AGPL-3.0)." "\0"
+            VALUE "LegalCopyright", "CartelControl. Based on RustDesk (AGPL-3.0)." "\0"
             VALUE "OriginalFilename", "rustdesk.exe" "\0"
-            VALUE "ProductName", "OfficeDesk" "\0"
+            VALUE "ProductName", "CartelControl" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -1,14 +1,14 @@
 {
   "_petunjuk": "Ubah nilai di bawah, ganti branding/logo.png (PNG persegi >= 1024x1024, latar transparan), lalu jalankan: python branding/apply_branding.py",
 
-  "app_name": "OfficeDesk",
-  "company": "OfficeDesk",
+  "app_name": "CartelControl",
+  "company": "CartelControl",
 
   "rendezvous_server": "100.91.130.45",
   "public_key": "X0k7Cnxe7flMNY6KkZgnssUNCvg0vtOgTsgKXA+94og=",
 
-  "android_application_id": "com.officedesk.client",
-  "macos_bundle_id": "com.officedesk.client",
+  "android_application_id": "com.cartelcontrol.client",
+  "macos_bundle_id": "com.cartelcontrol.client",
 
   "android_icon_background": "#ffffff"
 }
