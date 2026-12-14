@@ -1,0 +1,48 @@
+name: OfficeDesk Release Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Nama tag rilis (contoh v1.5.5-1)"
+        required: true
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  run-flutter-tag-build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.tag || github.ref_name }}
+      publish-update-metadata: false
+
+  # File rilis dari build bernama rustdesk-*; ganti menjadi officedesk-* agar tim tidak bingung.
+  rename-release-assets:
+    needs: run-flutter-tag-build
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rename release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          release_id=$(gh api "repos/$REPO/releases/tags/$TAG" --jq .id)
+          gh api --paginate "repos/$REPO/releases/$release_id/assets" --jq '.[] | "\(.id) \(.name)"' |
+          while read -r id name; do
+            case "$name" in
+              rustdesk*) new="officedesk${name#rustdesk}"
+                         echo "$name -> $new"
+                         gh api -X PATCH "repos/$REPO/releases/assets/$id" -f name="$new" > /dev/null ;;
+            esac
+          done
+          gh release edit "$TAG" --repo "$REPO" --title "OfficeDesk $TAG" --prerelease=false
